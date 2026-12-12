@@ -8,6 +8,7 @@ import '../components/inputs/input_select.dart';
 import '../components/inputs/input_password.dart';
 import '../components/inputs/input_date.dart';
 import '../components/button/primary_button.dart';
+import '../features/auth/auth_scope.dart';
 
 class Cadastro extends StatefulWidget {
   const Cadastro({super.key});
@@ -18,6 +19,7 @@ class Cadastro extends StatefulWidget {
 
 class _CadastroState extends State<Cadastro> {
   final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _registrationController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -27,9 +29,11 @@ class _CadastroState extends State<Cadastro> {
   String? _gender;
   String? _campus;
   DateTime? _birthDate;
+  bool _isLoading = false;
 
   @override
   void dispose() {
+    _nameController.dispose();
     _emailController.dispose();
     _registrationController.dispose();
     _passwordController.dispose();
@@ -40,10 +44,53 @@ class _CadastroState extends State<Cadastro> {
   String? _required(String? v) =>
       (v == null || v.trim().isEmpty) ? 'Campo obrigatório' : null;
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) {
-      // TODO: chamar a API de cadastro
+  Future<void> _submit() async {
+    if (_isLoading || !_formKey.currentState!.validate()) {
+      return;
     }
+    if (_birthDate == null) {
+      _showMessage('Informe sua data de nascimento.');
+      return;
+    }
+
+    final auth = AuthScope.of(context);
+    auth.clearError();
+    setState(() => _isLoading = true);
+
+    final ok = await auth.signUp(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+      metadata: {
+        'display_name': _nameController.text.trim(),
+        'registration': _registrationController.text.trim(),
+        'shift': _shift,
+        'gender': _gender,
+        'birth_date': _birthDate!.toIso8601String(),
+        'campus': _campus,
+        'neighborhood': _campusNameController.text.trim(),
+      },
+    );
+
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+
+    if (ok) {
+      if (auth.isAuthenticated) {
+        Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+      } else {
+        _showMessage(
+          'Cadastro realizado! Confirme seu e-mail para entrar.',
+        );
+      }
+    } else {
+      _showMessage(auth.errorMessage ?? 'Não foi possível criar a conta.');
+    }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
   }
 
   @override
@@ -58,19 +105,6 @@ class _CadastroState extends State<Cadastro> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Botão voltar
-                TextButton.icon(
-                  onPressed: () => Navigator.maybePop(context),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.text,
-                    padding: EdgeInsets.zero,
-                  ),
-                  icon: const Icon(Icons.arrow_back_ios_new, size: 16),
-                  label: Text(
-                    'Voltar',
-                    style: GoogleFonts.montserrat(fontSize: 16),
-                  ),
-                ),
 
                 // Logo
                 Center(
@@ -108,37 +142,23 @@ class _CadastroState extends State<Cadastro> {
                 ),
                 const SizedBox(height: 16),
 
-                // Campos
+                // Dados pessoais
+                Text(
+                  'Dados Pessoais',
+                  style: GoogleFonts.montserrat(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.subtitle,
+                  ),
+                ),
+                const SizedBox(height: 10),
                 InputText(
-                  controller: _emailController,
-                  hintText: 'E-mail institucional',
-                  keyboardType: TextInputType.emailAddress,
+                  controller: _nameController,
+                  hintText: 'Nome e sobrenome',
+                  keyboardType: TextInputType.name,
                   validator: _required,
                 ),
                 const SizedBox(height: 12),
-                InputText(
-                  controller: _registrationController,
-                  hintText: 'Matrícula',
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  validator: _required,
-                ),
-                const SizedBox(height: 12),
-                InputSelect(
-                  hintText: 'Turno',
-                  value: _shift,
-                  items: const ['Matutino', 'Vespertino', 'Noturno'],
-                  onChanged: (v) => setState(() => _shift = v),
-                  validator: _required,
-                ),
-                const SizedBox(height: 12),
-                InputPassword(
-                  controller: _passwordController,
-                  validator: _required,
-                ),
-                const SizedBox(height: 12),
-
-                // Gênero + Data de nascimento
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -162,35 +182,74 @@ class _CadastroState extends State<Cadastro> {
                   ],
                 ),
                 const SizedBox(height: 12),
+                InputText(
+                  controller: _campusNameController,
+                  hintText: 'Bairro',
+                ),
+                const SizedBox(height: 20),
 
-                // Campus + Nome
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: InputSelect(
-                        hintText: 'Campus',
-                        value: _campus,
-                        items: const ['Ceilândia', 'ESCS', 'Lago Norte'],
-                        onChanged: (v) => setState(() => _campus = v),
-                        validator: _required,
-                      ),
-                    ),
-                    const SizedBox(width: 15),
-                    Expanded(
-                      child: InputText(
-                        controller: _campusNameController,
-                        hintText: 'Bairro',
-                      ),
-                    ),
-                  ],
+                // Dados institucionais
+                Text(
+                  'Dados Institucionais',
+                  style: GoogleFonts.montserrat(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.subtitle,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                InputText(
+                  controller: _emailController,
+                  hintText: 'E-mail institucional',
+                  keyboardType: TextInputType.emailAddress,
+                  validator: _required,
+                ),
+                const SizedBox(height: 12),
+                InputText(
+                  controller: _registrationController,
+                  hintText: 'Matrícula',
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  validator: _required,
+                ),
+                const SizedBox(height: 12),
+                InputSelect(
+                  hintText: 'Turno',
+                  value: _shift,
+                  items: const ['Matutino', 'Vespertino', 'Noturno'],
+                  onChanged: (v) => setState(() => _shift = v),
+                  validator: _required,
+                ),
+                const SizedBox(height: 12),
+                InputSelect(
+                  hintText: 'Campus',
+                  value: _campus,
+                  items: const ['Ceilândia', 'ESCS', 'Lago Norte'],
+                  onChanged: (v) => setState(() => _campus = v),
+                  validator: _required,
+                ),
+                const SizedBox(height: 20),
+
+                // Criar senha
+                Text(
+                  'Criar Senha',
+                  style: GoogleFonts.montserrat(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.subtitle,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                InputPassword(
+                  controller: _passwordController,
+                  validator: _required,
                 ),
                 const SizedBox(height: 28),
                 Center(
                   child: PrimaryButton(
                     label: 'Criar Conta',
-                  
-                    onPressed: _submit,
+                    isLoading: _isLoading,
+                    onPressed: _isLoading ? null : _submit,
                   ),
                 ),
                 // PrimaryButton(label: 'Criar Conta', onPressed: _submit),

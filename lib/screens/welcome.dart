@@ -16,13 +16,13 @@ Widget build(BuildContext context) {
   return Scaffold(
     backgroundColor: Colors.white,
     body: SafeArea(
-      child: Center( // 1. Adicionado Center para garantir a centralização horizontal
-        child: SingleChildScrollView( // 2. Boa prática: evita erro de overflow em telas pequenas
+      child: Center( 
+        child: SingleChildScrollView( 
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center, // 3. Alinha tudo verticalmente no CENTRO
-              crossAxisAlignment: CrossAxisAlignment.center, // 4. Alinha tudo horizontalmente no CENTRO
+              mainAxisAlignment: MainAxisAlignment.center, 
+              crossAxisAlignment: CrossAxisAlignment.center, 
               children: [
                 // Logo
                 Image.asset(
