@@ -21,7 +21,7 @@ migrate_working_dir/
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
 # is commented out by default.
-#.vscode/
+.vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -32,6 +32,7 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.env
 
 # Symbolication related
 app.*.symbols
@@ -46,3 +47,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Supabase: as migrations e o README são versionados; apenas o estado local
+# da CLI (project-ref, versões, pooler-url) fica fora do git.
+supabase/.temp/
+
+# Testes do aplicativo
+test/
