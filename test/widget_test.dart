@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:unidrive_v2/components/button/primary_button.dart';
+import 'package:unidrive_v1/components/button/primary_button.dart';
 
 void main() {
   setUp(() {

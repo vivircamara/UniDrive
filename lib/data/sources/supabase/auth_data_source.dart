@@ -2,9 +2,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/supabase_config.dart';
 
-/// Camada de baixo nível para chamadas ao Supabase Auth.
-///
-/// Ative somente os métodos compatíveis com os provedores configurados
+
+// Ative somente os métodos compatíveis com os provedores configurados
 class AuthDataSource {
   SupabaseClient get _client => SupabaseConfig.client;
 
