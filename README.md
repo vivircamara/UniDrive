@@ -67,6 +67,16 @@ Algumas possíveis evoluções do projeto:
 
 ## Pré-visualização
 
+#### Tela Home, Descubra viagem disponíveis, Histórico e Dashboard
+<img width="234" height="500" alt="home" src="https://github.com/user-attachments/assets/1fd0e38b-c6d1-4f67-8e07-89b927852d12" />
+<img width="234" height="500" alt="descubra" src="https://github.com/user-attachments/assets/d140d337-f421-4376-b6b7-58b611e3e267" />
+<img width="234" height="500" alt="history" src="https://github.com/user-attachments/assets/ef256d46-ef09-4460-a784-993cd2ad3ca3" />
+<img width="234" height="500" alt="dashboard" src="https://github.com/user-attachments/assets/b7413847-10a3-4208-becd-31534df6b327" />
+
+#### Tela de cálculo e sugestor de preço
+<img width="234" height="500" alt="sugestor de preco" src="https://github.com/user-attachments/assets/30d738ee-d2a4-4ef0-82cc-59760ad3f052" />
+<img width="234" height="500" alt="calculo" src="https://github.com/user-attachments/assets/201b6fe5-25ce-44d6-bb34-3b8a3ee78ac9" />
+
 ## Como instalar e rodar
 
 ### Pré-requisitos
