@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-
 import '../../theme/app_colors.dart';
 
-/// Botão principal (preenchido) ou secundário (contornado).
+// Botão principal (preenchido) ou secundário (contornado).
 class SmallButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;

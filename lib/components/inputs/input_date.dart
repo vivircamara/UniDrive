@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import 'input_text.dart';
 
-/// Campo de data com ícone de calendário e seletor (DatePicker).
+
 class InputDate extends StatefulWidget {
   const InputDate({
     super.key,

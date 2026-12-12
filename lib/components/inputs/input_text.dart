@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../theme/app_colors.dart';
 
-/// Campo de texto genérico (e-mail, matrícula, texto livre).
+
 class InputText extends StatelessWidget {
   const InputText({
     super.key,
@@ -16,6 +16,7 @@ class InputText extends StatelessWidget {
     this.obscureText = false,
     this.readOnly = false,
     this.onTap,
+    this.onChanged,
     this.validator,
   });
 
@@ -27,6 +28,7 @@ class InputText extends StatelessWidget {
   final bool obscureText;
   final bool readOnly;
   final VoidCallback? onTap;
+  final ValueChanged<String>? onChanged;
   final String? Function(String?)? validator;
 
   static OutlineInputBorder buildBorder([Color color = AppColors.border]) {
@@ -45,6 +47,7 @@ class InputText extends StatelessWidget {
       obscureText: obscureText,
       readOnly: readOnly,
       onTap: onTap,
+      onChanged: onChanged,
       validator: validator,
       style: GoogleFonts.montserrat(
         fontSize: 16,

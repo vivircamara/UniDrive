@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../theme/app_colors.dart';
 
 class NavItem {
@@ -8,7 +7,7 @@ class NavItem {
   const NavItem(this.icon, this.label);
 }
 
-/// Barra de navegação flutuante, arredondada e com sombra.
+// Barra de navegação flutuante
 class NavFloating extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;

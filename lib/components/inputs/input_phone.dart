@@ -3,9 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../theme/app_colors.dart';
-import 'input_text.dart';
 
-/// Campo de telefone com seletor de código do país (+55) e divisória.
 class InputPhone extends StatelessWidget {
   const InputPhone({
     super.key,
@@ -63,7 +61,6 @@ class InputPhone extends StatelessWidget {
             child: TextField(
               controller: controller,
               keyboardType: TextInputType.phone,
-              // TODO: aplicar máscara (ex.: pacote mask_text_input_formatter).
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9()\-\s]')),
               ],

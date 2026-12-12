@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Botão com contorno (ex.: "Entrar").
+// Botão com contorno 
 class SecondaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;

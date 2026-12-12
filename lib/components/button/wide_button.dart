@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Botão de largura total, usado em "Configuração de veículo" (texto à
-/// esquerda + ícone) e "Logout" (texto centralizado).
+// Botão de largura total (maior)
 class WideButton extends StatelessWidget {
   const WideButton({
     super.key,

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Seletor de abas "Solicitar" / "Carona".
-/// A aba ativa é preenchida em azul; a inativa fica com sublinhado.
+/// Seletor de abas "Solicitar" / "Carona". A aba ativa é preenchida em azul; a inativa fica com sublinhado.
 class HomeTabSwitcher extends StatelessWidget {
   final TabController controller;
 
